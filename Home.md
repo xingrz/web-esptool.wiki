@@ -28,5 +28,5 @@ Archive:  hello_world.zip
 固件包可以在项目目录中使用下列命令一键生成（生成的固件包位于 `build/flash.zip`）：
 
 ```sh
-pushd build && zip flash.zip flash_args && (cat flash_args | while read _ f; do; [[ -f $f ]] && zip flash.zip $f; done) && popd
+pushd build && zip flash.zip flash_args $(cat flash_args | while read _ f; do; [[ -f $f ]] && echo $f; done) && popd
 ```
