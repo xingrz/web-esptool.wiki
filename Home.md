@@ -24,3 +24,9 @@ Archive:  hello_world.zip
 0x10000 hello_world.bin
 0x8000 partition_table/partition-table.bin
 ```
+
+固件包可以在项目目录中使用下列命令一键生成（生成的固件包位于 `build/flash.zip`）：
+
+```sh
+pushd build && zip flash.zip flash_args && (cat flash_args | while read addr file; do; if [[ -f $file ]]; then; zip flash.zip $file; fi; done) && popd
+```
