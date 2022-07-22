@@ -1,6 +1,20 @@
 ## 固件包格式
 
-固件包是一个标准的 ZIP 压缩文件。典型的结构如下：
+Web ESPTool 支持两种固件格式，分别为 ZIP 和 UF2。
+
+### UF2
+
+ESP-IDF 自 v4.3 开始支持 [UF2](https://github.com/microsoft/uf2) 的构建。命令如下：
+
+```sh
+idf.py uf2
+```
+
+执行生成的文件位于 `build/uf2.bin`，可直接拖进 Web ESPTool 烧录。
+
+### ZIP
+
+ZIP 格式的压缩包结构如下：
 
 ```
 Archive:  hello_world.zip
