@@ -1,6 +1,6 @@
 ## 固件包格式
 
-Web ESPTool 支持两种固件格式，分别为 ZIP 和 UF2。
+Web ESPTool 支持多种形式的固件格式。
 
 ### UF2
 
@@ -12,9 +12,25 @@ idf.py uf2
 
 执行生成的文件位于 `build/uf2.bin`，可直接拖进 Web ESPTool 烧录。
 
-### ZIP
+此外，也支持 Zephyr RTOS 等其它环境构建的 `*.uf2` 文件。
 
-ZIP 格式的压缩包结构如下：
+### Merged Binary
+
+ESP-IDF 自 v5.3 开始支持将产物合并为单个 `.bin` 文件。命令如下：
+
+```sh
+idf.py merge-bin
+```
+
+执行生成的文件位于 `build/merged-binary.bin`。
+
+当向 Web ESPTool 拖入扩展名为 `.bin` 的文件（除了 `uf2.bin`）时，它将被视作 Merged Binary，即一个偏移值为 `0x0` 的单个分区。
+
+此外，若向 Web ESPTool 拖入 ZIP 压缩包，且压缩包中存在名称包含 `merged-binary` 的 BIN 文件时，这个文件也会被视作 Merged Binary 被解压并烧录到偏移值 `0x0` 上。
+
+### Build ZIP
+
+Build ZIP 是手动从 `build` 目录打包的 ZIP 压缩包。它的典型结构如下：
 
 ```
 Archive:  hello_world.zip
